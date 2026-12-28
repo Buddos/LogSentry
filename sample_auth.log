@@ -50,3 +50,9 @@
 2026-12-21 09:38:00 username=alex ip=192.168.1.15 status=FAILED
 INVALID LOGIN RECORD
 2026-12-21 username=john ip=192.168.1.15 status=FAILED
+
+2026-12-21 10:00:01 username=john ip=192.168.1.50 status=FAILED
+2026-12-21 10:00:15 username=john ip=192.168.1.50 status=FAILED
+2026-12-21 10:00:30 username=john ip=192.168.1.50 status=FAILED
+2026-12-21 10:00:45 username=john ip=192.168.1.50 status=FAILED
+2026-12-21 10:01:00 username=john ip=192.168.1.50 status=FAILED

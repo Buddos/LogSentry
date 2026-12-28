@@ -73,11 +73,63 @@ Through this project, I practised:
 - Error handling.
 - Command-line argument parsing.
 
-## Legal and Ethical Considerations
+## Week 2 – Brute-force Login Detection
+
+### New Features
+
+This week, LogSentry was upgraded to detect repeated failed authentication attempts using a sliding time-window approach.
+
+Implemented features:
+
+- Counts failed login attempts per IP address.
+- Counts failed login attempts per username.
+- Displays the top five IP addresses by failed login count.
+- Displays the top five usernames by failed login count.
+- Detects five or more failed login attempts within a configurable two-minute window.
+- Uses Python's `datetime`, `Counter`, and `deque`.
+- Supports configurable detection thresholds.
+- Includes automated tests using pytest.
+
+### Detection Logic
+
+Default configuration:
+
+- Failure threshold: 5 attempts.
+- Time window: 2 minutes.
+
+An IP address or username is flagged when it reaches the configured number of failed attempts within the specified time window.
+
+### Testing
+
+Automated tests cover:
+
+1. Detecting repeated failures within the time window.
+2. Ignoring failures spread over an hour.
+3. Detecting repeated attempts against one username from different IP addresses.
+4. Ignoring successful logins.
+5. Skipping malformed records.
+
+Run tests:
+
+```bash
+python -m pytest -v
+```
+
+### Ethical Considerations
+
+All authentication records used in this project are generated sample data. The project is designed for defensive security learning and does not target unauthorized systems.
 
 Scanning or attacking systems that you do not own or have explicit written permission to test is illegal.
 
 This project uses only generated sample authentication logs. It does not access real systems, collect real credentials, or analyze unauthorized data.
+
+## Internship
+
+This project was built during the remote [cybersecurity internship](https://www.skill-me-intern.in/internships/cybersecurity?utm_source=github&utm_medium=readme&utm_campaign=project_readme) at [SkillMe](https://www.skill-me-intern.in/?utm_source=github&utm_medium=readme). Each weekly milestone was reviewed and approved by the SkillMe team.
+
+[![SkillMe cybersecurity internship](https://img.shields.io/static/v1?label=SkillMe&message=cybersecurity%20internship&color=4f46e5)](https://www.skill-me-intern.in/portfolio.html?student_id=3682)
+
+Verified Proof of Work: https://www.skill-me-intern.in/portfolio.html?student_id=3682
 
 ## Author
 
