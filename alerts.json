@@ -1,0 +1,16 @@
+[
+    {
+        "time": "2026-12-29 10:01:00",
+        "ip": "203.0.113.10",
+        "user": "john",
+        "count": 5,
+        "rule_name": "IP_FAILED_LOGIN_BURST"
+    },
+    {
+        "time": "2026-12-29 10:01:00",
+        "ip": "203.0.113.10",
+        "user": "john",
+        "count": 5,
+        "rule_name": "USER_FAILED_LOGIN_BURST"
+    }
+]
