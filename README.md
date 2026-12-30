@@ -225,7 +225,7 @@ Through this week's assignment, I gained practical experience in:
 - Writing and running automated tests.
 - Improving command-line security tools.
 
-**Week 3 Status: Completed**</
+**Week 3 Status: Completed**
 
 ### Ethical Considerations
 
