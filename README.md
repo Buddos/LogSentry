@@ -113,7 +113,119 @@ Run tests:
 
 ```bash
 python -m pytest -v
+
 ```
+## Week 3: Linux Authentication Log Analysis & Report Export
+
+### Overview
+
+In Week 3, LogSentry was enhanced to support Linux authentication logs (`auth.log`) alongside the original custom authentication log format.
+
+The application can now analyze different authentication log formats, identify suspicious login activity, handle common file errors, and export security alerts into CSV and JSON reports.
+
+### New Features
+
+**1. Multiple Log Format Support**
+- Custom authentication log parsing.
+- Linux SSH authentication log parsing (`auth.log`).
+- Selectable log format using the `--format` command-line argument.
+
+**2. Improved Error Handling**
+- Handles missing log files.
+- Handles empty log files.
+- Handles unreadable or invalidly encoded files.
+- Skips malformed log entries without stopping analysis.
+
+**3. Security Alert Reporting**
+
+Detected brute-force activity is displayed in a structured terminal table containing:
+- Timestamp
+- IP address
+- Username
+- Number of failed attempts
+- Detection rule name
+
+**4. CSV and JSON Export**
+
+Security alerts are automatically exported into:
+
+- `alerts.csv` – structured alerts for spreadsheets and further analysis.
+- `alerts.json` – structured JSON data for integration with other applications.
+
+### Running LogSentry
+
+Analyze a custom authentication log:
+
+```bash
+python logsentry.py sample_auth.log --format custom
+```
+
+Analyze a Linux authentication log:
+
+```bash
+python logsentry.py sample_auth_linux.log --format linux
+```
+
+Display available command-line options:
+
+```bash
+python logsentry.py --help
+```
+
+### Automated Testing
+
+The project uses `pytest` to verify core functionality.
+
+Run the tests:
+
+```bash
+python -m pytest -v
+```
+
+**Test results:** 5 tests passed, covering:
+
+- Detection of repeated failed logins.
+- Handling failures spread outside the detection window.
+- Detection of repeated failures for a username.
+- Ignoring successful logins.
+- Skipping malformed log entries.
+
+### Example Output
+
+The Linux authentication log sample produced:
+
+| Metric | Result |
+|---|---:|
+| Valid records | 8 |
+| Successful logins | 2 |
+| Failed logins | 6 |
+| Malformed lines | 0 |
+| IP brute-force alerts | 1 |
+| Username brute-force alerts | 1 |
+
+### Technologies Used
+
+- Python
+- Regular Expressions (`re`)
+- `argparse`
+- `collections`
+- `datetime`
+- `csv`
+- `json`
+- `pytest`
+
+### Learning Outcomes
+
+Through this week's assignment, I gained practical experience in:
+
+- Parsing Linux SSH authentication logs.
+- Working with different log formats.
+- Handling file-related exceptions.
+- Generating structured security reports.
+- Writing and running automated tests.
+- Improving command-line security tools.
+
+**Week 3 Status: Completed**</
 
 ### Ethical Considerations
 
